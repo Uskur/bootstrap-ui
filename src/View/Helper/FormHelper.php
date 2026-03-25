@@ -1200,7 +1200,7 @@ class FormHelper extends Helper
      * @param array<string, mixed> $options The options for the input element.
      * @return string|array<string, mixed> The generated input element.
      */
-    protected function _getInput(string $fieldName, array $options)
+    protected function _getInput(string $fieldName, array $options): array|string
     {
         unset($options['help']);
 
