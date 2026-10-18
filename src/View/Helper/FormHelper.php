@@ -111,6 +111,7 @@ class FormHelper extends Helper
      * @var array
      */
     protected $_templates = [
+        'errorClass' => 'is-invalid',
         'error' => '<div class="invalid-feedback">{{content}}</div>',
         'errorTooltip' => '<div class="invalid-tooltip">{{content}}</div>',
         'label' => '<label{{attrs}}>{{text}}{{tooltip}}</label>',
@@ -340,7 +341,6 @@ class FormHelper extends Helper
     {
         $this->_defaultConfig = [
             'align' => 'default',
-            'errorClass' => 'is-invalid',
             'grid' => [
                 'left' => 2,
                 'middle' => 10,
@@ -490,7 +490,7 @@ class FormHelper extends Helper
             isset($options['append']) ||
             isset($options['prepend'])
         ) {
-            $options['injectErrorClass'] = $this->_config['errorClass'];
+            $options['injectErrorClass'] = $this->getConfig('errorClass') ?? $this->templater()->get('errorClass');
         }
 
         unset(
@@ -814,7 +814,8 @@ class FormHelper extends Helper
             $options['templates']['formGroup'] = $this->templater()->get('customFileFormGroup');
 
             if ($this->_getContext()->hasError($fieldName)) {
-                $options['templateVars']['invalid'] = $this->_config['errorClass'];
+                $options['templateVars']['invalid'] = $this->getConfig('errorClass')
+                    ?? $this->templater()->get('errorClass');
             }
 
             if ($options['label'] !== false) {
